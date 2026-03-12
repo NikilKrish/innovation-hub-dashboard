@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./getStartupsParams";
+export * from "./getUseCasesParams";
 export * from "./healthStatus";
+export * from "./startup";
+export * from "./startupsMeta";
+export * from "./useCase";
+export * from "./useCasesMeta";

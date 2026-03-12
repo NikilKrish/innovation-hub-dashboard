@@ -15,13 +15,17 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
+- **Frontend**: React + Vite + Recharts + TanStack Table + shadcn/ui
+- **Data parsing**: xlsx (Excel), PapaParse (CSV)
 
 ## Structure
 
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   │   └── data/           # Excel data files (startup_master_list.xlsx, use_cases.xlsx)
+│   └── dashboard/          # React + Vite data visualization dashboard
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -56,23 +60,32 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
 - App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+- Routes: `src/routes/index.ts` mounts sub-routers
+  - `src/routes/health.ts` — `GET /api/healthz`
+  - `src/routes/startups.ts` — `GET /api/startups` (with query filters), `GET /api/startups/meta`
+  - `src/routes/use-cases.ts` — `GET /api/use-cases` (with query filters), `GET /api/use-cases/meta`
+- `src/lib/excel-parser.ts` — parses Excel data files from `data/` directory using xlsx package
+- Data: `data/startup_master_list.xlsx` and `data/use_cases.xlsx` are the source Excel files
+- Depends on: `@workspace/db`, `@workspace/api-zod`, `xlsx`
+
+### `artifacts/dashboard` (`@workspace/dashboard`)
+
+React + Vite data visualization dashboard. Displays analytics from two Excel datasets:
+1. **Startup Master List** — 133 startups with domains, capabilities, industries, evaluation details
+2. **Use Cases** — 77 use cases with domain types, PoC status, business units, impact metrics
+
+Features:
+- Two-tab layout (Startups / Use Cases)
+- KPI cards, bar charts, donut charts, horizontal bar charts
+- Sortable/filterable data tables with pagination
+- Filter dropdowns and full-text search
+- CSV export per chart
+- Dark mode toggle, PDF export, split refresh with auto-refresh
+- Loading skeletons
 
 ### `lib/db` (`@workspace/db`)
 
 Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
-
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
-
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
 
 ### `lib/api-spec` (`@workspace/api-spec`)
 
@@ -85,11 +98,11 @@ Run codegen: `pnpm --filter @workspace/api-spec run codegen`
 
 ### `lib/api-zod` (`@workspace/api-zod`)
 
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
+Generated Zod schemas from the OpenAPI spec. Used by `api-server` for response validation.
 
 ### `lib/api-client-react` (`@workspace/api-client-react`)
 
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
+Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useGetStartups`, `useGetUseCases`).
 
 ### `scripts` (`@workspace/scripts`)
 

@@ -8,3 +8,149 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Startup {
+  id: number;
+  name: string;
+  /** @nullable */
+  tmlPoc?: string | null;
+  /** @nullable */
+  remarks?: string | null;
+  /** @nullable */
+  vendorSpoc?: string | null;
+  /** @nullable */
+  lastContactDate?: string | null;
+  /** @nullable */
+  preEvaluationForm?: string | null;
+  /** @nullable */
+  tataChecklist?: string | null;
+  /** @nullable */
+  deckReceived?: string | null;
+  /** @nullable */
+  useCasesShared?: string | null;
+  /** @nullable */
+  demoDate?: string | null;
+  /** @nullable */
+  evaluationScore?: string | null;
+  /** @nullable */
+  pilotDate?: string | null;
+  domains?: string[];
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  productOrService?: string | null;
+  /** @nullable */
+  capabilities?: string | null;
+  /** @nullable */
+  automotiveExperience?: string | null;
+  /** @nullable */
+  industries?: string | null;
+  /** @nullable */
+  liveImplementation?: string | null;
+  /** @nullable */
+  scalability?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  pocOffered?: string | null;
+  /** @nullable */
+  competitiveAdvantage?: string | null;
+  /** @nullable */
+  automotivePartnerships?: string | null;
+  /** @nullable */
+  contactName?: string | null;
+  /** @nullable */
+  contactMobile?: string | null;
+  /** @nullable */
+  contactEmail?: string | null;
+}
+
+export interface UseCase {
+  id: number;
+  /** @nullable */
+  domainType?: string | null;
+  useCase: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  owner?: string | null;
+  /** @nullable */
+  businessUnit?: string | null;
+  /** @nullable */
+  projectCategory?: string | null;
+  /** @nullable */
+  projectRunBy?: string | null;
+  /** @nullable */
+  pocStatus?: string | null;
+  /** @nullable */
+  revenueImpact?: string | null;
+  /** @nullable */
+  costSavings?: string | null;
+  /** @nullable */
+  experienceImpact?: string | null;
+  /** @nullable */
+  remark?: string | null;
+  /** @nullable */
+  overallImpact?: string | null;
+  /** @nullable */
+  vendorPartner?: string | null;
+  /** @nullable */
+  demoShown?: string | null;
+}
+
+export interface StartupsMeta {
+  domains: string[];
+  productOrServiceTypes: string[];
+  evaluationStages: string[];
+  totalCount: number;
+}
+
+export interface UseCasesMeta {
+  domainTypes: string[];
+  statuses: string[];
+  businessUnits: string[];
+  projectCategories: string[];
+  totalCount: number;
+}
+
+export type GetStartupsParams = {
+  /**
+   * Filter by sector/category
+   */
+  sector?: string;
+  /**
+   * Filter by evaluation stage
+   */
+  stage?: string;
+  /**
+   * Filter by use case domain
+   */
+  domain?: string;
+  /**
+   * Full-text search across name, description, capabilities
+   */
+  search?: string;
+};
+
+export type GetUseCasesParams = {
+  /**
+   * Filter by domain type
+   */
+  domain?: string;
+  /**
+   * Filter by PoC status
+   */
+  status?: string;
+  /**
+   * Filter by business unit
+   */
+  businessUnit?: string;
+  /**
+   * Filter by project category
+   */
+  category?: string;
+  /**
+   * Full-text search across use case name and description
+   */
+  search?: string;
+};

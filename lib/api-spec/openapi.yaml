@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: startups
+    description: Startup master list operations
+  - name: usecases
+    description: Use cases operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,109 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /startups:
+    get:
+      operationId: getStartups
+      tags: [startups]
+      summary: List startups
+      description: Returns filtered list of startups from the master list
+      parameters:
+        - name: sector
+          in: query
+          schema:
+            type: string
+          description: Filter by sector/category
+        - name: stage
+          in: query
+          schema:
+            type: string
+          description: Filter by evaluation stage
+        - name: domain
+          in: query
+          schema:
+            type: string
+          description: Filter by use case domain
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Full-text search across name, description, capabilities
+      responses:
+        "200":
+          description: List of startups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Startup"
+  /startups/meta:
+    get:
+      operationId: getStartupsMeta
+      tags: [startups]
+      summary: Get startup filter metadata
+      description: Returns unique values for startup filter dropdowns
+      responses:
+        "200":
+          description: Filter metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StartupsMeta"
+  /use-cases:
+    get:
+      operationId: getUseCases
+      tags: [usecases]
+      summary: List use cases
+      description: Returns filtered list of use cases
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+          description: Filter by domain type
+        - name: status
+          in: query
+          schema:
+            type: string
+          description: Filter by PoC status
+        - name: businessUnit
+          in: query
+          schema:
+            type: string
+          description: Filter by business unit
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by project category
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Full-text search across use case name and description
+      responses:
+        "200":
+          description: List of use cases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UseCase"
+  /use-cases/meta:
+    get:
+      operationId: getUseCasesMeta
+      tags: [usecases]
+      summary: Get use cases filter metadata
+      description: Returns unique values for use case filter dropdowns
+      responses:
+        "200":
+          description: Filter metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UseCasesMeta"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +140,154 @@ components:
           type: string
       required:
         - status
-
+    Startup:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        tmlPoc:
+          type: ["string", "null"]
+        remarks:
+          type: ["string", "null"]
+        vendorSpoc:
+          type: ["string", "null"]
+        lastContactDate:
+          type: ["string", "null"]
+        preEvaluationForm:
+          type: ["string", "null"]
+        tataChecklist:
+          type: ["string", "null"]
+        deckReceived:
+          type: ["string", "null"]
+        useCasesShared:
+          type: ["string", "null"]
+        demoDate:
+          type: ["string", "null"]
+        evaluationScore:
+          type: ["string", "null"]
+        pilotDate:
+          type: ["string", "null"]
+        domains:
+          type: array
+          items:
+            type: string
+        overview:
+          type: ["string", "null"]
+        productOrService:
+          type: ["string", "null"]
+        capabilities:
+          type: ["string", "null"]
+        automotiveExperience:
+          type: ["string", "null"]
+        industries:
+          type: ["string", "null"]
+        liveImplementation:
+          type: ["string", "null"]
+        scalability:
+          type: ["string", "null"]
+        certifications:
+          type: ["string", "null"]
+        pocOffered:
+          type: ["string", "null"]
+        competitiveAdvantage:
+          type: ["string", "null"]
+        automotivePartnerships:
+          type: ["string", "null"]
+        contactName:
+          type: ["string", "null"]
+        contactMobile:
+          type: ["string", "null"]
+        contactEmail:
+          type: ["string", "null"]
+      required:
+        - id
+        - name
+    UseCase:
+      type: object
+      properties:
+        id:
+          type: integer
+        domainType:
+          type: ["string", "null"]
+        useCase:
+          type: string
+        description:
+          type: ["string", "null"]
+        owner:
+          type: ["string", "null"]
+        businessUnit:
+          type: ["string", "null"]
+        projectCategory:
+          type: ["string", "null"]
+        projectRunBy:
+          type: ["string", "null"]
+        pocStatus:
+          type: ["string", "null"]
+        revenueImpact:
+          type: ["string", "null"]
+        costSavings:
+          type: ["string", "null"]
+        experienceImpact:
+          type: ["string", "null"]
+        remark:
+          type: ["string", "null"]
+        overallImpact:
+          type: ["string", "null"]
+        vendorPartner:
+          type: ["string", "null"]
+        demoShown:
+          type: ["string", "null"]
+      required:
+        - id
+        - useCase
+    StartupsMeta:
+      type: object
+      properties:
+        domains:
+          type: array
+          items:
+            type: string
+        productOrServiceTypes:
+          type: array
+          items:
+            type: string
+        evaluationStages:
+          type: array
+          items:
+            type: string
+        totalCount:
+          type: integer
+      required:
+        - domains
+        - productOrServiceTypes
+        - evaluationStages
+        - totalCount
+    UseCasesMeta:
+      type: object
+      properties:
+        domainTypes:
+          type: array
+          items:
+            type: string
+        statuses:
+          type: array
+          items:
+            type: string
+        businessUnits:
+          type: array
+          items:
+            type: string
+        projectCategories:
+          type: array
+          items:
+            type: string
+        totalCount:
+          type: integer
+      required:
+        - domainTypes
+        - statuses
+        - businessUnits
+        - projectCategories
+        - totalCount

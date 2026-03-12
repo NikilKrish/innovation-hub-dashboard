@@ -13,7 +13,15 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  GetStartupsParams,
+  GetUseCasesParams,
+  HealthStatus,
+  Startup,
+  StartupsMeta,
+  UseCase,
+  UseCasesMeta,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +100,348 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns filtered list of startups from the master list
+ * @summary List startups
+ */
+export const getGetStartupsUrl = (params?: GetStartupsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/startups?${stringifiedParams}`
+    : `/api/startups`;
+};
+
+export const getStartups = async (
+  params?: GetStartupsParams,
+  options?: RequestInit,
+): Promise<Startup[]> => {
+  return customFetch<Startup[]>(getGetStartupsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetStartupsQueryKey = (params?: GetStartupsParams) => {
+  return [`/api/startups`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetStartupsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getStartups>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: GetStartupsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getStartups>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetStartupsQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getStartups>>> = ({
+    signal,
+  }) => getStartups(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getStartups>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetStartupsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getStartups>>
+>;
+export type GetStartupsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List startups
+ */
+
+export function useGetStartups<
+  TData = Awaited<ReturnType<typeof getStartups>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: GetStartupsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getStartups>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetStartupsQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns unique values for startup filter dropdowns
+ * @summary Get startup filter metadata
+ */
+export const getGetStartupsMetaUrl = () => {
+  return `/api/startups/meta`;
+};
+
+export const getStartupsMeta = async (
+  options?: RequestInit,
+): Promise<StartupsMeta> => {
+  return customFetch<StartupsMeta>(getGetStartupsMetaUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetStartupsMetaQueryKey = () => {
+  return [`/api/startups/meta`] as const;
+};
+
+export const getGetStartupsMetaQueryOptions = <
+  TData = Awaited<ReturnType<typeof getStartupsMeta>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getStartupsMeta>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetStartupsMetaQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getStartupsMeta>>> = ({
+    signal,
+  }) => getStartupsMeta({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getStartupsMeta>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetStartupsMetaQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getStartupsMeta>>
+>;
+export type GetStartupsMetaQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get startup filter metadata
+ */
+
+export function useGetStartupsMeta<
+  TData = Awaited<ReturnType<typeof getStartupsMeta>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getStartupsMeta>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetStartupsMetaQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns filtered list of use cases
+ * @summary List use cases
+ */
+export const getGetUseCasesUrl = (params?: GetUseCasesParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/use-cases?${stringifiedParams}`
+    : `/api/use-cases`;
+};
+
+export const getUseCases = async (
+  params?: GetUseCasesParams,
+  options?: RequestInit,
+): Promise<UseCase[]> => {
+  return customFetch<UseCase[]>(getGetUseCasesUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetUseCasesQueryKey = (params?: GetUseCasesParams) => {
+  return [`/api/use-cases`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetUseCasesQueryOptions = <
+  TData = Awaited<ReturnType<typeof getUseCases>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: GetUseCasesParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getUseCases>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetUseCasesQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getUseCases>>> = ({
+    signal,
+  }) => getUseCases(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getUseCases>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetUseCasesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getUseCases>>
+>;
+export type GetUseCasesQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List use cases
+ */
+
+export function useGetUseCases<
+  TData = Awaited<ReturnType<typeof getUseCases>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: GetUseCasesParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getUseCases>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetUseCasesQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns unique values for use case filter dropdowns
+ * @summary Get use cases filter metadata
+ */
+export const getGetUseCasesMetaUrl = () => {
+  return `/api/use-cases/meta`;
+};
+
+export const getUseCasesMeta = async (
+  options?: RequestInit,
+): Promise<UseCasesMeta> => {
+  return customFetch<UseCasesMeta>(getGetUseCasesMetaUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetUseCasesMetaQueryKey = () => {
+  return [`/api/use-cases/meta`] as const;
+};
+
+export const getGetUseCasesMetaQueryOptions = <
+  TData = Awaited<ReturnType<typeof getUseCasesMeta>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getUseCasesMeta>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetUseCasesMetaQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getUseCasesMeta>>> = ({
+    signal,
+  }) => getUseCasesMeta({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getUseCasesMeta>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetUseCasesMetaQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getUseCasesMeta>>
+>;
+export type GetUseCasesMetaQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get use cases filter metadata
+ */
+
+export function useGetUseCasesMeta<
+  TData = Awaited<ReturnType<typeof getUseCasesMeta>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getUseCasesMeta>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetUseCasesMetaQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

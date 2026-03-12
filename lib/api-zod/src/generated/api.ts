@@ -14,3 +14,113 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns filtered list of startups from the master list
+ * @summary List startups
+ */
+export const GetStartupsQueryParams = zod.object({
+  sector: zod.coerce.string().optional().describe("Filter by sector\/category"),
+  stage: zod.coerce.string().optional().describe("Filter by evaluation stage"),
+  domain: zod.coerce.string().optional().describe("Filter by use case domain"),
+  search: zod.coerce
+    .string()
+    .optional()
+    .describe("Full-text search across name, description, capabilities"),
+});
+
+export const GetStartupsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  tmlPoc: zod.string().nullish(),
+  remarks: zod.string().nullish(),
+  vendorSpoc: zod.string().nullish(),
+  lastContactDate: zod.string().nullish(),
+  preEvaluationForm: zod.string().nullish(),
+  tataChecklist: zod.string().nullish(),
+  deckReceived: zod.string().nullish(),
+  useCasesShared: zod.string().nullish(),
+  demoDate: zod.string().nullish(),
+  evaluationScore: zod.string().nullish(),
+  pilotDate: zod.string().nullish(),
+  domains: zod.array(zod.string()).optional(),
+  overview: zod.string().nullish(),
+  productOrService: zod.string().nullish(),
+  capabilities: zod.string().nullish(),
+  automotiveExperience: zod.string().nullish(),
+  industries: zod.string().nullish(),
+  liveImplementation: zod.string().nullish(),
+  scalability: zod.string().nullish(),
+  certifications: zod.string().nullish(),
+  pocOffered: zod.string().nullish(),
+  competitiveAdvantage: zod.string().nullish(),
+  automotivePartnerships: zod.string().nullish(),
+  contactName: zod.string().nullish(),
+  contactMobile: zod.string().nullish(),
+  contactEmail: zod.string().nullish(),
+});
+export const GetStartupsResponse = zod.array(GetStartupsResponseItem);
+
+/**
+ * Returns unique values for startup filter dropdowns
+ * @summary Get startup filter metadata
+ */
+export const GetStartupsMetaResponse = zod.object({
+  domains: zod.array(zod.string()),
+  productOrServiceTypes: zod.array(zod.string()),
+  evaluationStages: zod.array(zod.string()),
+  totalCount: zod.number(),
+});
+
+/**
+ * Returns filtered list of use cases
+ * @summary List use cases
+ */
+export const GetUseCasesQueryParams = zod.object({
+  domain: zod.coerce.string().optional().describe("Filter by domain type"),
+  status: zod.coerce.string().optional().describe("Filter by PoC status"),
+  businessUnit: zod.coerce
+    .string()
+    .optional()
+    .describe("Filter by business unit"),
+  category: zod.coerce
+    .string()
+    .optional()
+    .describe("Filter by project category"),
+  search: zod.coerce
+    .string()
+    .optional()
+    .describe("Full-text search across use case name and description"),
+});
+
+export const GetUseCasesResponseItem = zod.object({
+  id: zod.number(),
+  domainType: zod.string().nullish(),
+  useCase: zod.string(),
+  description: zod.string().nullish(),
+  owner: zod.string().nullish(),
+  businessUnit: zod.string().nullish(),
+  projectCategory: zod.string().nullish(),
+  projectRunBy: zod.string().nullish(),
+  pocStatus: zod.string().nullish(),
+  revenueImpact: zod.string().nullish(),
+  costSavings: zod.string().nullish(),
+  experienceImpact: zod.string().nullish(),
+  remark: zod.string().nullish(),
+  overallImpact: zod.string().nullish(),
+  vendorPartner: zod.string().nullish(),
+  demoShown: zod.string().nullish(),
+});
+export const GetUseCasesResponse = zod.array(GetUseCasesResponseItem);
+
+/**
+ * Returns unique values for use case filter dropdowns
+ * @summary Get use cases filter metadata
+ */
+export const GetUseCasesMetaResponse = zod.object({
+  domainTypes: zod.array(zod.string()),
+  statuses: zod.array(zod.string()),
+  businessUnits: zod.array(zod.string()),
+  projectCategories: zod.array(zod.string()),
+  totalCount: zod.number(),
+});
