@@ -37,70 +37,7 @@ import {
 } from "recharts";
 import { type ColumnDef } from "@tanstack/react-table";
 import type { UseCase } from "@workspace/api-client-react/src/generated/api.schemas";
-
-const CHART_COLORS = {
-  blue: "#0079F2",
-  purple: "#795EFF",
-  green: "#009118",
-  red: "#A60808",
-  pink: "#ec4899",
-};
-const CHART_COLOR_LIST = [
-  CHART_COLORS.blue,
-  CHART_COLORS.purple,
-  CHART_COLORS.green,
-  CHART_COLORS.red,
-  CHART_COLORS.pink,
-];
-
-function CustomTooltip({ active, payload, label }: any) {
-  if (!active || !payload || payload.length === 0) return null;
-  return (
-    <div
-      style={{
-        backgroundColor: "#fff",
-        borderRadius: "6px",
-        padding: "10px 14px",
-        border: "1px solid #e0e0e0",
-        color: "#1a1a1a",
-        fontSize: "13px",
-        boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-      }}
-    >
-      <div style={{ marginBottom: "6px", fontWeight: 500, display: "flex", alignItems: "center", gap: "6px" }}>
-        {payload.length === 1 && payload[0].color && payload[0].color !== "#ffffff" && (
-          <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: payload[0].color, flexShrink: 0 }} />
-        )}
-        {label}
-      </div>
-      {payload.map((entry: any, index: number) => (
-        <div key={index} style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "3px" }}>
-          {payload.length > 1 && entry.color && entry.color !== "#ffffff" && (
-            <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: entry.color, flexShrink: 0 }} />
-          )}
-          <span style={{ color: "#444" }}>{entry.name || entry.dataKey}</span>
-          <span style={{ marginLeft: "auto", fontWeight: 600 }}>
-            {typeof entry.value === "number" ? entry.value.toLocaleString() : entry.value}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function CustomLegend({ payload }: any) {
-  if (!payload || payload.length === 0) return null;
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px 16px", fontSize: "13px", marginTop: "12px" }}>
-      {payload.map((entry: any, index: number) => (
-        <div key={index} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: entry.color, flexShrink: 0 }} />
-          <span>{entry.value}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
+import { CustomTooltip, CustomLegend, CHART_COLORS, CHART_COLOR_LIST } from "./ChartHelpers";
 
 export function UseCasesTab({ isDark }: { isDark: boolean }) {
   const [domainFilter, setDomainFilter] = useState<string>("all");
@@ -171,7 +108,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
     return Object.entries(counts).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value).slice(0, 10);
   }, [useCases]);
 
-  const columns: ColumnDef<UseCase, any>[] = [
+  const columns: ColumnDef<UseCase, unknown>[] = [
     { accessorKey: "useCase", header: "Use Case" },
     { accessorKey: "domainType", header: "Domain", cell: ({ row }) => row.original.domainType || "-" },
     { 
@@ -334,7 +271,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
                     stroke="none"
                     isAnimationActive={false}
                   >
-                    {statusChartData.map((entry, index) => (
+                    {statusChartData.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={CHART_COLOR_LIST[index % CHART_COLOR_LIST.length]} />
                     ))}
                   </Pie>
@@ -390,8 +327,8 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
             </div>
           ) : (
             <DataTable
-              data={useCases as any}
-              columns={columns as any}
+              data={useCases}
+              columns={columns}
               searchPlaceholder="Filter table rows..."
               csvFilename="use-cases-directory.csv"
               isDark={isDark}

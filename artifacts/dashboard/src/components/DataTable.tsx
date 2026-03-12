@@ -24,27 +24,29 @@ import { Download } from "lucide-react";
 
 interface DataTableProps<T> {
   data: T[];
-  columns: ColumnDef<T, any>[];
+  columns: ColumnDef<T, unknown>[];
   searchPlaceholder?: string;
   csvFilename?: string;
   isDark?: boolean;
 }
 
-function flattenForCsv(data: Record<string, unknown>[]): Record<string, unknown>[] {
+function flattenForCsv(data: Record<string, unknown>[]): Record<string, string>[] {
   return data.map(row => {
-    const flat: Record<string, unknown> = {};
+    const flat: Record<string, string> = {};
     for (const [key, val] of Object.entries(row)) {
       if (Array.isArray(val)) {
         flat[key] = val.join(", ");
+      } else if (val === null || val === undefined) {
+        flat[key] = "";
       } else {
-        flat[key] = val;
+        flat[key] = String(val);
       }
     }
     return flat;
   });
 }
 
-export function DataTable<T extends Record<string, unknown>>({ data, columns, searchPlaceholder = "Search all columns...", csvFilename, isDark = false }: DataTableProps<T>) {
+export function DataTable<T>({ data, columns, searchPlaceholder = "Search all columns...", csvFilename, isDark = false }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
 

@@ -37,76 +37,7 @@ import {
 } from "recharts";
 import { type ColumnDef } from "@tanstack/react-table";
 import type { Startup } from "@workspace/api-client-react/src/generated/api.schemas";
-
-const CHART_COLORS = {
-  blue: "#0079F2",
-  purple: "#795EFF",
-  green: "#009118",
-  red: "#A60808",
-  pink: "#ec4899",
-  orange: "#ea580c",
-  teal: "#0d9488",
-  indigo: "#4f46e5",
-};
-const CHART_COLOR_LIST = [
-  CHART_COLORS.blue,
-  CHART_COLORS.purple,
-  CHART_COLORS.green,
-  CHART_COLORS.red,
-  CHART_COLORS.pink,
-  CHART_COLORS.orange,
-  CHART_COLORS.teal,
-  CHART_COLORS.indigo,
-];
-
-function CustomTooltip({ active, payload, label }: any) {
-  if (!active || !payload || payload.length === 0) return null;
-  return (
-    <div
-      style={{
-        backgroundColor: "#fff",
-        borderRadius: "6px",
-        padding: "10px 14px",
-        border: "1px solid #e0e0e0",
-        color: "#1a1a1a",
-        fontSize: "13px",
-        boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-      }}
-    >
-      <div style={{ marginBottom: "6px", fontWeight: 500, display: "flex", alignItems: "center", gap: "6px" }}>
-        {payload.length === 1 && payload[0].color && payload[0].color !== "#ffffff" && (
-          <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: payload[0].color, flexShrink: 0 }} />
-        )}
-        {label}
-      </div>
-      {payload.map((entry: any, index: number) => (
-        <div key={index} style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "3px" }}>
-          {payload.length > 1 && entry.color && entry.color !== "#ffffff" && (
-            <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: entry.color, flexShrink: 0 }} />
-          )}
-          <span style={{ color: "#444" }}>{entry.name || entry.dataKey}</span>
-          <span style={{ marginLeft: "auto", fontWeight: 600 }}>
-            {typeof entry.value === "number" ? entry.value.toLocaleString() : entry.value}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function CustomLegend({ payload }: any) {
-  if (!payload || payload.length === 0) return null;
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px 16px", fontSize: "13px", marginTop: "12px" }}>
-      {payload.map((entry: any, index: number) => (
-        <div key={index} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: entry.color, flexShrink: 0 }} />
-          <span>{entry.value}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
+import { CustomTooltip, CustomLegend, CHART_COLORS, CHART_COLOR_LIST } from "./ChartHelpers";
 
 export function StartupsTab({ isDark }: { isDark: boolean }) {
   const [domainFilter, setDomainFilter] = useState<string>("all");
@@ -198,7 +129,7 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
     return Object.entries(counts).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value).slice(0, 12);
   }, [startups]);
 
-  const columns: ColumnDef<Startup, any>[] = [
+  const columns: ColumnDef<Startup, unknown>[] = [
     { accessorKey: "name", header: "Name" },
     { accessorKey: "evaluationStage", header: "Stage" },
     { accessorKey: "productOrService", header: "Type", cell: ({ row }) => row.original.productOrService || "-" },
@@ -459,8 +390,8 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
             </div>
           ) : (
             <DataTable
-              data={startups as any}
-              columns={columns as any}
+              data={startups}
+              columns={columns}
               searchPlaceholder="Filter table rows..."
               csvFilename="startups-directory.csv"
               isDark={isDark}
