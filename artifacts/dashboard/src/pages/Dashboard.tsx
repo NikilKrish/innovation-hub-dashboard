@@ -1,31 +1,30 @@
 import { useState, useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DashboardControls } from "@/components/DashboardControls";
 import { StartupsTab } from "@/components/StartupsTab";
 import { UseCasesTab } from "@/components/UseCasesTab";
-import { useGetStartups, useGetUseCases } from "@workspace/api-client-react";
 
 export default function Dashboard() {
   const [isDark, setIsDark] = useState(false);
+  const [lastRefreshTime, setLastRefreshTime] = useState<number | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
 
-  // We use these to determine the loading state for the global refresh button
-  // We don't actually pass the data from here to the tabs, they fetch it themselves
-  const { isLoading: startupsLoading, isFetching: startupsFetching, dataUpdatedAt: startupsUpdatedAt } = useGetStartups();
-  const { isLoading: useCasesLoading, isFetching: useCasesFetching, dataUpdatedAt: useCasesUpdatedAt } = useGetUseCases();
+  const isFetchingCount = useIsFetching();
+  const loading = isFetchingCount > 0;
 
-  const loading = startupsLoading || startupsFetching || useCasesLoading || useCasesFetching;
+  useEffect(() => {
+    if (!loading && isFetchingCount === 0) {
+      setLastRefreshTime(Date.now());
+    }
+  }, [loading, isFetchingCount]);
 
-  // Find the latest update time
-  const maxUpdatedAt = Math.max(startupsUpdatedAt || 0, useCasesUpdatedAt || 0);
-
-  const lastRefreshed = maxUpdatedAt
+  const lastRefreshed = lastRefreshTime
     ? (() => {
-        const d = new Date(maxUpdatedAt);
+        const d = new Date(lastRefreshTime);
         const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
         const date = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
         return `${time} on ${date}`;
