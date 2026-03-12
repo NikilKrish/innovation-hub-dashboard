@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useIsFetching, useQueryClient } from "@tanstack/react-query";
+import { useIsFetching } from "@tanstack/react-query";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DashboardControls } from "@/components/DashboardControls";
 import { StartupsTab } from "@/components/StartupsTab";
