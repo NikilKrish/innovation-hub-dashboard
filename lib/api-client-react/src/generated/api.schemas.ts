@@ -43,8 +43,7 @@ export interface Startup {
   capabilities?: string | null;
   /** @nullable */
   automotiveExperience?: string | null;
-  /** @nullable */
-  industries?: string | null;
+  industries?: string[];
   /** @nullable */
   liveImplementation?: string | null;
   /** @nullable */
@@ -63,6 +62,7 @@ export interface Startup {
   contactMobile?: string | null;
   /** @nullable */
   contactEmail?: string | null;
+  evaluationStage: string;
 }
 
 export interface UseCase {
@@ -100,6 +100,7 @@ export interface UseCase {
 
 export interface StartupsMeta {
   domains: string[];
+  industries: string[];
   productOrServiceTypes: string[];
   evaluationStages: string[];
   totalCount: number;
@@ -115,17 +116,21 @@ export interface UseCasesMeta {
 
 export type GetStartupsParams = {
   /**
-   * Filter by sector/category
+   * Filter by use case domain
    */
-  sector?: string;
+  domain?: string;
+  /**
+   * Filter by industry served
+   */
+  industry?: string;
+  /**
+   * Filter by product or service type
+   */
+  type?: string;
   /**
    * Filter by evaluation stage
    */
   stage?: string;
-  /**
-   * Filter by use case domain
-   */
-  domain?: string;
   /**
    * Full-text search across name, description, capabilities
    */

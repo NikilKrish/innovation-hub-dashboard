@@ -8,17 +8,21 @@
 
 export type GetStartupsParams = {
   /**
-   * Filter by sector/category
+   * Filter by use case domain
    */
-  sector?: string;
+  domain?: string;
+  /**
+   * Filter by industry served
+   */
+  industry?: string;
+  /**
+   * Filter by product or service type
+   */
+  type?: string;
   /**
    * Filter by evaluation stage
    */
   stage?: string;
-  /**
-   * Filter by use case domain
-   */
-  domain?: string;
   /**
    * Full-text search across name, description, capabilities
    */

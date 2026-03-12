@@ -20,9 +20,16 @@ export const HealthCheckResponse = zod.object({
  * @summary List startups
  */
 export const GetStartupsQueryParams = zod.object({
-  sector: zod.coerce.string().optional().describe("Filter by sector\/category"),
-  stage: zod.coerce.string().optional().describe("Filter by evaluation stage"),
   domain: zod.coerce.string().optional().describe("Filter by use case domain"),
+  industry: zod.coerce
+    .string()
+    .optional()
+    .describe("Filter by industry served"),
+  type: zod.coerce
+    .string()
+    .optional()
+    .describe("Filter by product or service type"),
+  stage: zod.coerce.string().optional().describe("Filter by evaluation stage"),
   search: zod.coerce
     .string()
     .optional()
@@ -48,7 +55,7 @@ export const GetStartupsResponseItem = zod.object({
   productOrService: zod.string().nullish(),
   capabilities: zod.string().nullish(),
   automotiveExperience: zod.string().nullish(),
-  industries: zod.string().nullish(),
+  industries: zod.array(zod.string()).optional(),
   liveImplementation: zod.string().nullish(),
   scalability: zod.string().nullish(),
   certifications: zod.string().nullish(),
@@ -58,6 +65,7 @@ export const GetStartupsResponseItem = zod.object({
   contactName: zod.string().nullish(),
   contactMobile: zod.string().nullish(),
   contactEmail: zod.string().nullish(),
+  evaluationStage: zod.string(),
 });
 export const GetStartupsResponse = zod.array(GetStartupsResponseItem);
 
@@ -67,6 +75,7 @@ export const GetStartupsResponse = zod.array(GetStartupsResponseItem);
  */
 export const GetStartupsMetaResponse = zod.object({
   domains: zod.array(zod.string()),
+  industries: zod.array(zod.string()),
   productOrServiceTypes: zod.array(zod.string()),
   evaluationStages: zod.array(zod.string()),
   totalCount: zod.number(),

@@ -40,8 +40,7 @@ export interface Startup {
   capabilities?: string | null;
   /** @nullable */
   automotiveExperience?: string | null;
-  /** @nullable */
-  industries?: string | null;
+  industries?: string[];
   /** @nullable */
   liveImplementation?: string | null;
   /** @nullable */
@@ -60,4 +59,5 @@ export interface Startup {
   contactMobile?: string | null;
   /** @nullable */
   contactEmail?: string | null;
+  evaluationStage: string;
 }

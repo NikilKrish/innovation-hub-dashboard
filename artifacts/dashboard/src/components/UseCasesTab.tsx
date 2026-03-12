@@ -389,7 +389,13 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
               {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
             </div>
           ) : (
-            <DataTable data={useCases} columns={columns} searchPlaceholder="Filter table rows..." />
+            <DataTable
+              data={useCases as any}
+              columns={columns as any}
+              searchPlaceholder="Filter table rows..."
+              csvFilename="use-cases-directory.csv"
+              isDark={isDark}
+            />
           )}
         </CardContent>
       </Card>

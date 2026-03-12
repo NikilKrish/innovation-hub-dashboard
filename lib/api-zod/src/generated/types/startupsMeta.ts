@@ -8,6 +8,7 @@
 
 export interface StartupsMeta {
   domains: string[];
+  industries: string[];
   productOrServiceTypes: string[];
   evaluationStages: string[];
   totalCount: number;

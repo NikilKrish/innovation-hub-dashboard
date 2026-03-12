@@ -25,7 +25,7 @@ interface RawStartup {
   productOrService: string | null;
   capabilities: string | null;
   automotiveExperience: string | null;
-  industries: string | null;
+  industries: string[];
   liveImplementation: string | null;
   scalability: string | null;
   certifications: string | null;
@@ -35,6 +35,7 @@ interface RawStartup {
   contactName: string | null;
   contactMobile: string | null;
   contactEmail: string | null;
+  evaluationStage: string;
 }
 
 interface RawUseCase {
@@ -93,6 +94,27 @@ const domainColumns = [
   "Data & IT",
 ];
 
+function parseIndustries(val: unknown): string[] {
+  if (!val) return [];
+  const raw = String(val).trim();
+  if (!raw) return [];
+  return raw
+    .split(/[;,]/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0 && s.length < 60);
+}
+
+function determineEvaluationStage(row: unknown[]): string {
+  if (row[12]) return "Pilot";
+  if (row[11]) return "Scored";
+  if (row[10]) return "Demo";
+  if (row[9]) return "Use Cases Shared";
+  if (row[8]) return "Deck Received";
+  if (row[7]) return "Checklist";
+  if (row[6]) return "Pre-Evaluation";
+  return "Initial Contact";
+}
+
 export function loadStartups(): RawStartup[] {
   if (startupsCache) return startupsCache;
 
@@ -102,8 +124,6 @@ export function loadStartups(): RawStartup[] {
   if (!ws) throw new Error("Sheet 'V1' not found in startup master list");
 
   const rawData: unknown[][] = XLSX.utils.sheet_to_json(ws, { header: 1 });
-
-  const headerRow = rawData[1] as string[];
 
   const startups: RawStartup[] = [];
   let idCounter = 1;
@@ -143,7 +163,7 @@ export function loadStartups(): RawStartup[] {
       productOrService: str(row[25]),
       capabilities: str(row[26]),
       automotiveExperience: str(row[27]),
-      industries: str(row[28]),
+      industries: parseIndustries(row[28]),
       liveImplementation: str(row[29]),
       scalability: str(row[31]),
       certifications: str(row[34]),
@@ -153,6 +173,7 @@ export function loadStartups(): RawStartup[] {
       contactName: str(row[38]),
       contactMobile: str(row[39]),
       contactEmail: str(row[40]),
+      evaluationStage: determineEvaluationStage(row),
     });
   }
 

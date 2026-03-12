@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   useReactTable,
   getCoreRowModel,
@@ -19,14 +19,32 @@ import {
 } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { CSVLink } from "react-csv";
+import { Download } from "lucide-react";
 
 interface DataTableProps<T> {
   data: T[];
   columns: ColumnDef<T, any>[];
   searchPlaceholder?: string;
+  csvFilename?: string;
+  isDark?: boolean;
 }
 
-export function DataTable<T>({ data, columns, searchPlaceholder = "Search all columns..." }: DataTableProps<T>) {
+function flattenForCsv(data: Record<string, unknown>[]): Record<string, unknown>[] {
+  return data.map(row => {
+    const flat: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(row)) {
+      if (Array.isArray(val)) {
+        flat[key] = val.join(", ");
+      } else {
+        flat[key] = val;
+      }
+    }
+    return flat;
+  });
+}
+
+export function DataTable<T extends Record<string, unknown>>({ data, columns, searchPlaceholder = "Search all columns...", csvFilename, isDark = false }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
 
@@ -43,14 +61,36 @@ export function DataTable<T>({ data, columns, searchPlaceholder = "Search all co
     initialState: { pagination: { pageSize: 15 } },
   });
 
+  const csvData = useMemo(() => {
+    if (!csvFilename) return [];
+    const filtered = table.getFilteredRowModel().rows.map(r => r.original as Record<string, unknown>);
+    return flattenForCsv(filtered);
+  }, [table.getFilteredRowModel().rows, csvFilename]);
+
   return (
     <div className="space-y-4">
-      <Input
-        placeholder={searchPlaceholder}
-        value={globalFilter}
-        onChange={(e) => setGlobalFilter(e.target.value)}
-        className="max-w-sm"
-      />
+      <div className="flex items-center justify-between gap-4">
+        <Input
+          placeholder={searchPlaceholder}
+          value={globalFilter}
+          onChange={(e) => setGlobalFilter(e.target.value)}
+          className="max-w-sm"
+        />
+        {csvFilename && csvData.length > 0 && (
+          <CSVLink
+            data={csvData}
+            filename={csvFilename}
+            className="print:hidden inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80"
+            style={{
+              backgroundColor: isDark ? "rgba(255,255,255,0.1)" : "#F0F1F2",
+              color: isDark ? "#c8c9cc" : "#4b5563",
+            }}
+          >
+            <Download className="w-3.5 h-3.5" />
+            Export CSV
+          </CSVLink>
+        )}
+      </div>
 
       <div className="rounded-md border">
         <Table>
@@ -68,7 +108,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = "Search all co
                         header.column.columnDef.header,
                         header.getContext()
                       )}
-                      {{ asc: " 🔼", desc: " 🔽" }[
+                      {{ asc: " \u2191", desc: " \u2193" }[
                         header.column.getIsSorted() as string
                       ] ?? null}
                     </div>

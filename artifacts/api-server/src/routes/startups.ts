@@ -6,7 +6,7 @@ const router: IRouter = Router();
 router.get("/startups", async (req, res): Promise<void> => {
   const startups = loadStartups();
 
-  const { sector, stage, domain, search } = req.query;
+  const { domain, industry, type, stage, search } = req.query;
 
   let filtered = startups;
 
@@ -16,19 +16,23 @@ router.get("/startups", async (req, res): Promise<void> => {
     );
   }
 
-  if (typeof sector === "string" && sector) {
+  if (typeof industry === "string" && industry) {
+    filtered = filtered.filter((s) =>
+      s.industries.some((ind) => ind.toLowerCase() === industry.toLowerCase())
+    );
+  }
+
+  if (typeof type === "string" && type) {
     filtered = filtered.filter(
       (s) =>
         s.productOrService &&
-        s.productOrService.toLowerCase().includes(sector.toLowerCase())
+        s.productOrService.toLowerCase() === type.toLowerCase()
     );
   }
 
   if (typeof stage === "string" && stage) {
     filtered = filtered.filter(
-      (s) =>
-        s.evaluationScore &&
-        s.evaluationScore.toLowerCase().includes(stage.toLowerCase())
+      (s) => s.evaluationStage.toLowerCase() === stage.toLowerCase()
     );
   }
 
@@ -39,7 +43,7 @@ router.get("/startups", async (req, res): Promise<void> => {
         s.name.toLowerCase().includes(q) ||
         (s.overview && s.overview.toLowerCase().includes(q)) ||
         (s.capabilities && s.capabilities.toLowerCase().includes(q)) ||
-        (s.industries && s.industries.toLowerCase().includes(q)) ||
+        s.industries.some((ind) => ind.toLowerCase().includes(q)) ||
         (s.remarks && s.remarks.toLowerCase().includes(q))
     );
   }
@@ -51,6 +55,7 @@ router.get("/startups/meta", async (_req, res): Promise<void> => {
   const startups = loadStartups();
 
   const domainsSet = new Set<string>();
+  const industriesSet = new Set<string>();
   const productOrServiceSet = new Set<string>();
   const evaluationSet = new Set<string>();
 
@@ -58,12 +63,16 @@ router.get("/startups/meta", async (_req, res): Promise<void> => {
     for (const d of s.domains) {
       domainsSet.add(d);
     }
+    for (const ind of s.industries) {
+      industriesSet.add(ind);
+    }
     if (s.productOrService) productOrServiceSet.add(s.productOrService);
-    if (s.evaluationScore) evaluationSet.add(s.evaluationScore);
+    evaluationSet.add(s.evaluationStage);
   }
 
   res.json({
     domains: Array.from(domainsSet).sort(),
+    industries: Array.from(industriesSet).sort(),
     productOrServiceTypes: Array.from(productOrServiceSet).sort(),
     evaluationStages: Array.from(evaluationSet).sort(),
     totalCount: startups.length,
