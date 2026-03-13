@@ -25,11 +25,9 @@ function Router() {
 }
 
 function App() {
-  const hasSeenSplash = sessionStorage.getItem("intro-seen") === "true";
-  const [showSplash, setShowSplash] = useState(!hasSeenSplash);
+  const [showSplash, setShowSplash] = useState(true);
 
   const handleSplashComplete = () => {
-    sessionStorage.setItem("intro-seen", "true");
     setShowSplash(false);
   };
 

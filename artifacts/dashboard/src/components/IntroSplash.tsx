@@ -26,17 +26,13 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
     return undefined;
   }, [phase, onComplete]);
 
-  useEffect(() => {
-    const timeout = setTimeout(dismiss, 4000);
-    return () => clearTimeout(timeout);
-  }, [dismiss]);
-
   if (phase === "done") {
     return null;
   }
 
   return (
     <div
+      onClick={dismiss}
       style={{
         position: "fixed",
         inset: 0,
@@ -48,6 +44,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         opacity: phase === "fading" ? 0 : 1,
         transition: "opacity 0.6s ease-in-out",
         pointerEvents: phase === "fading" ? "none" : "auto",
+        cursor: "pointer",
       }}
     >
       <video
