@@ -70,18 +70,33 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 
 ### `artifacts/dashboard` (`@workspace/dashboard`)
 
-React + Vite data visualization dashboard. Displays analytics from two Excel datasets:
+React + Vite data visualization dashboard with Tata Motors Digital Ai Labs branding. Displays analytics from two Excel datasets:
 1. **Startup Master List** — 133 startups with domains, capabilities, industries, evaluation details
 2. **Use Cases** — 77 use cases with domain types, PoC status, business units, impact metrics
 
+Design:
+- **Font**: Plus Jakarta Sans Variable (`@fontsource-variable/plus-jakarta-sans`)
+- **Branding**: Tata Motors Digital Ai Labs — primary green #008B00, accent #DFEFDE, background #F9FAF9
+- **Layout**: Fixed left sidebar (220px) with nav sections + top header bar with search/actions
+- **Animations**: Framer Motion — KPI count-up, card entrance, page transitions, sidebar indicator
+
 Features:
-- Two-tab layout (Startups / Use Cases)
-- KPI cards, bar charts, donut charts, horizontal bar charts
+- Sidebar-driven navigation (Dashboard / Startups / Use Cases)
+- Animated intro splash screen (video on first visit per session)
+- KPI cards with animated count-up, bar/pie/donut charts, horizontal bar charts
 - Sortable/filterable data tables with pagination
 - Filter dropdowns and full-text search
 - CSV export per chart
 - Dark mode toggle, PDF export, split refresh with auto-refresh
 - Loading skeletons
+
+Key components:
+- `IntroSplash.tsx` — animated video splash on first session visit
+- `Sidebar.tsx` — fixed left nav with logo and nav sections
+- `TopHeader.tsx` — top bar with search, refresh, notifications, dark mode, PDF, user avatar
+- `KPICard.tsx` — animated metric cards with count-up effect
+- `StartupsTab.tsx` / `UseCasesTab.tsx` — data visualization tabs
+- `ChartHelpers.tsx` — green-palette chart colors, custom tooltip/legend
 
 ### `lib/db` (`@workspace/db`)
 

@@ -1,13 +1,31 @@
 import { useState, useEffect } from "react";
 import { useIsFetching } from "@tanstack/react-query";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DashboardControls } from "@/components/DashboardControls";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sidebar } from "@/components/Sidebar";
+import { TopHeader } from "@/components/TopHeader";
 import { StartupsTab } from "@/components/StartupsTab";
 import { UseCasesTab } from "@/components/UseCasesTab";
 
+type View = "dashboard" | "startups" | "use-cases";
+
+const VIEW_CONFIG: Record<View, { title: string; subtitle: string }> = {
+  dashboard: {
+    title: "Startup & Innovation Hub",
+    subtitle: "Overview of startups, use cases, and POCs",
+  },
+  startups: {
+    title: "Startups",
+    subtitle: "Track and manage startup ecosystem",
+  },
+  "use-cases": {
+    title: "Use Cases",
+    subtitle: "Monitor POCs and use case pipeline",
+  },
+};
+
 export default function Dashboard() {
   const [isDark, setIsDark] = useState(false);
-  const [lastRefreshTime, setLastRefreshTime] = useState<number | null>(null);
+  const [activeView, setActiveView] = useState<View>("dashboard");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -16,47 +34,56 @@ export default function Dashboard() {
   const isFetchingCount = useIsFetching();
   const loading = isFetchingCount > 0;
 
-  useEffect(() => {
-    if (!loading && isFetchingCount === 0) {
-      setLastRefreshTime(Date.now());
-    }
-  }, [loading, isFetchingCount]);
-
-  const lastRefreshed = lastRefreshTime
-    ? (() => {
-        const d = new Date(lastRefreshTime);
-        const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
-        const date = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        return `${time} on ${date}`;
-      })()
-    : null;
+  const config = VIEW_CONFIG[activeView];
 
   return (
-    <div className="min-h-screen bg-background px-5 py-4 pt-[32px] pb-[32px] pl-[24px] pr-[24px]">
-      <div className="max-w-[1400px] mx-auto">
-        <DashboardControls
+    <div className="min-h-screen bg-background">
+      <Sidebar activeView={activeView} onViewChange={setActiveView} />
+
+      <div className="ml-[220px] flex flex-col min-h-screen">
+        <TopHeader
           isDark={isDark}
           setIsDark={setIsDark}
-          lastRefreshed={lastRefreshed}
           loading={loading}
+          title={config.title}
+          subtitle={config.subtitle}
         />
 
-        <Tabs defaultValue="startups" className="w-full mt-6">
-          <div className="flex items-center justify-between mb-6">
-            <TabsList className="grid w-[400px] grid-cols-2">
-              <TabsTrigger value="startups">Startups</TabsTrigger>
-              <TabsTrigger value="use-cases">Use Cases</TabsTrigger>
-            </TabsList>
-          </div>
-          
-          <TabsContent value="startups" className="mt-0">
-            <StartupsTab isDark={isDark} />
-          </TabsContent>
-          
-          <TabsContent value="use-cases" className="mt-0">
-            <UseCasesTab isDark={isDark} />
-          </TabsContent>
-        </Tabs>
+        <main className="flex-1 px-6 py-6">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeView}
+              initial={{ opacity: 0, x: 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
+              {activeView === "dashboard" && (
+                <div className="space-y-8">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.1 }}
+                  >
+                    <h2 className="text-xl font-bold mb-1">
+                      Welcome back
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      Here's an overview of your innovation portfolio.
+                    </p>
+                  </motion.div>
+                  <StartupsTab isDark={isDark} />
+                </div>
+              )}
+              {activeView === "startups" && (
+                <StartupsTab isDark={isDark} />
+              )}
+              {activeView === "use-cases" && (
+                <UseCasesTab isDark={isDark} />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
       </div>
     </div>
   );

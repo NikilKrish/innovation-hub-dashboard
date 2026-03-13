@@ -84,7 +84,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = "Search all co
             filename={csvFilename}
             className="print:hidden inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-80"
             style={{
-              backgroundColor: isDark ? "rgba(255,255,255,0.1)" : "#F0F1F2",
+              backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "#f0f2f0",
               color: isDark ? "#c8c9cc" : "#4b5563",
             }}
           >

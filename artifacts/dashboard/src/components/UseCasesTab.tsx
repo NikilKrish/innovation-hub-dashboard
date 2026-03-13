@@ -127,8 +127,8 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
     { accessorKey: "vendorPartner", header: "Vendor/Partner", cell: ({ row }) => row.original.vendorPartner || "-" },
   ];
 
-  const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#e5e5e5";
-  const tickColor = isDark ? "#98999C" : "#71717a";
+  const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#e8ece8";
+  const tickColor = isDark ? "#8a9a8a" : "#6b7b6b";
 
   return (
     <div className="space-y-6">
@@ -200,10 +200,10 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KPICard title="Total Use Cases" value={totalCount} loading={loading} />
-        <KPICard title="Unique Domains" value={uniqueDomains} loading={loading} />
-        <KPICard title="Active/In Progress" value={activeCount} loading={loading} />
-        <KPICard title="Project Categories" value={categoriesDist} loading={loading} />
+        <KPICard title="Total Use Cases" value={totalCount} loading={loading} index={0} />
+        <KPICard title="Unique Domains" value={uniqueDomains} loading={loading} index={1} />
+        <KPICard title="Active/In Progress" value={activeCount} loading={loading} index={2} />
+        <KPICard title="Project Categories" value={categoriesDist} loading={loading} index={3} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -215,7 +215,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
                 data={domainChartData}
                 filename="usecases-by-domain.csv"
                 className="print:hidden flex items-center justify-center w-[26px] h-[26px] rounded-[6px] transition-colors hover:opacity-80"
-                style={{ backgroundColor: isDark ? "rgba(255,255,255,0.1)" : "#F0F1F2", color: isDark ? "#c8c9cc" : "#4b5563" }}
+                style={{ backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "#f0f2f0", color: isDark ? "#c8c9cc" : "#4b5563" }}
               >
                 <Download className="w-3.5 h-3.5" />
               </CSVLink>
@@ -231,7 +231,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
                   <XAxis dataKey="name" tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} angle={-45} textAnchor="end" height={60} />
                   <YAxis tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} />
                   <Tooltip content={<CustomTooltip />} isAnimationActive={false} cursor={false} />
-                  <Bar dataKey="value" name="Use Cases" fill={CHART_COLORS.purple} fillOpacity={0.8} activeBar={{ fillOpacity: 1 }} radius={[2, 2, 0, 0]} isAnimationActive={false} />
+                  <Bar dataKey="value" name="Use Cases" fill={CHART_COLORS.green} fillOpacity={0.85} activeBar={{ fillOpacity: 1 }} radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -246,7 +246,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
                 data={statusChartData}
                 filename="usecases-by-status.csv"
                 className="print:hidden flex items-center justify-center w-[26px] h-[26px] rounded-[6px] transition-colors hover:opacity-80"
-                style={{ backgroundColor: isDark ? "rgba(255,255,255,0.1)" : "#F0F1F2", color: isDark ? "#c8c9cc" : "#4b5563" }}
+                style={{ backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "#f0f2f0", color: isDark ? "#c8c9cc" : "#4b5563" }}
               >
                 <Download className="w-3.5 h-3.5" />
               </CSVLink>
@@ -292,7 +292,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
               data={categoryChartData}
               filename="usecases-by-category.csv"
               className="print:hidden flex items-center justify-center w-[26px] h-[26px] rounded-[6px] transition-colors hover:opacity-80"
-              style={{ backgroundColor: isDark ? "rgba(255,255,255,0.1)" : "#F0F1F2", color: isDark ? "#c8c9cc" : "#4b5563" }}
+              style={{ backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "#f0f2f0", color: isDark ? "#c8c9cc" : "#4b5563" }}
             >
               <Download className="w-3.5 h-3.5" />
             </CSVLink>
@@ -308,7 +308,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
                 <XAxis type="number" tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} />
                 <YAxis type="category" dataKey="name" tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} width={100} />
                 <Tooltip content={<CustomTooltip />} isAnimationActive={false} cursor={false} />
-                <Bar dataKey="value" name="Use Cases" fill={CHART_COLORS.green} fillOpacity={0.8} activeBar={{ fillOpacity: 1 }} radius={[0, 2, 2, 0]} isAnimationActive={false} />
+                <Bar dataKey="value" name="Use Cases" fill={CHART_COLORS.teal} fillOpacity={0.85} activeBar={{ fillOpacity: 1 }} radius={[0, 4, 4, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           )}
