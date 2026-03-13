@@ -1,0 +1,87 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Plus Jakarta",
+      "role": "unknown"
+    }
+  ],
+  "colors": {
+    "primary": "#008B00",
+    "accent": "#DFEFDE",
+    "background": "#F9FAF9",
+    "textPrimary": "#030702",
+    "link": "#DFEFDE"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Plus Jakarta",
+      "heading": "Plus Jakarta"
+    },
+    "fontStacks": {
+      "heading": [
+        "plusJakarta",
+        "plusJakarta Fallback"
+      ],
+      "body": [
+        "plusJakarta",
+        "plusJakarta Fallback"
+      ],
+      "paragraph": [
+        "plusJakarta",
+        "plusJakarta Fallback"
+      ]
+    },
+    "fontSizes": {
+      "h1": "24px",
+      "h2": "18px",
+      "body": "14px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 8,
+    "borderRadius": "10px"
+  },
+  "components": {},
+  "images": {
+    "favicon": "File saved at: attached_assets/favicon.ico",
+    "ogImage": null
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": -1,
+    "reasoning": "No valid brand logo - all candidates are tiny UI icons without clear brand representation.",
+    "confidence": 0.3,
+    "rejected": true,
+    "source": "llm"
+  },
+  "personality": {
+    "tone": "professional",
+    "energy": "medium",
+    "targetAudience": "investment professionals"
+  },
+  "designSystem": {
+    "framework": "unknown",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0,
+    "colors": 0.9,
+    "overall": 0.45
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": -1,
+        "selectedLogoReasoning": "No valid brand logo - all candidates are tiny UI icons without clear brand representation.",
+        "confidence": 0.3
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": false,
+      "llmSucceeded": false
+    }
+  }
+}
