@@ -10,7 +10,7 @@ type View = "dashboard" | "startups" | "use-cases";
 
 const VIEW_CONFIG: Record<View, { title: string; subtitle: string }> = {
   dashboard: {
-    title: "Startup & Innovation Hub",
+    title: "Innovation Hub",
     subtitle: "Overview of startups, use cases, and POCs",
   },
   startups: {
