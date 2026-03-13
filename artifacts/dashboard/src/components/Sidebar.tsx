@@ -112,7 +112,7 @@ export function Sidebar({ activeView, onViewChange }: SidebarProps) {
         <img
           src={logoUrl}
           alt="Tata Motors Digital Ai Labs"
-          className="w-[160px] h-auto dark:brightness-0 dark:invert"
+          className="w-[160px] h-auto"
         />
       </div>
 

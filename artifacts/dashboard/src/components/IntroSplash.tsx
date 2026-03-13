@@ -55,9 +55,12 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         playsInline
         onEnded={dismiss}
         style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
+          maxWidth: "640px",
+          maxHeight: "420px",
+          width: "80vw",
+          borderRadius: "16px",
+          boxShadow: "0 8px 40px rgba(0, 0, 0, 0.12), 0 2px 12px rgba(0, 0, 0, 0.06)",
+          objectFit: "contain",
         }}
       />
     </div>
