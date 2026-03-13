@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
   Rocket,
@@ -7,7 +8,6 @@ import {
   HelpCircle,
   Settings,
 } from "lucide-react";
-import logoSrc from "@assets/logo-tata-motors-digital-ai-labs-ltd_1773384643638.png";
 
 type View = "dashboard" | "startups" | "use-cases";
 
@@ -36,58 +36,84 @@ function NavSection({
   items,
   activeView,
   onViewChange,
+  defaultOpen = true,
 }: {
   title: string;
   items: NavItem[];
   activeView: View;
   onViewChange: (view: View) => void;
+  defaultOpen?: boolean;
 }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
   return (
     <div className="mb-2">
-      <div className="flex items-center justify-between px-3 mb-1">
+      <button
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="flex items-center justify-between w-full px-3 mb-1 group cursor-pointer"
+      >
         <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {title}
         </span>
-        <ChevronDown className="w-3 h-3 text-muted-foreground" />
-      </div>
-      <div className="space-y-0.5">
-        {items.map((item) => {
-          const isActive = activeView === item.id;
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onViewChange(item.id)}
-              className={`relative w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-200 ${
-                isActive
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
-              }`}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="sidebar-active-indicator"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full"
-                  style={{ backgroundColor: "#008B00" }}
-                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                />
-              )}
-              <Icon className="w-[18px] h-[18px] flex-shrink-0" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
+        <motion.div
+          animate={{ rotate: isOpen ? 0 : -90 }}
+          transition={{ duration: 0.2 }}
+        >
+          <ChevronDown className="w-3 h-3 text-muted-foreground group-hover:text-foreground transition-colors" />
+        </motion.div>
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-0.5">
+              {items.map((item) => {
+                const isActive = activeView === item.id;
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => onViewChange(item.id)}
+                    className={`relative w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-200 ${
+                      isActive
+                        ? "bg-accent text-foreground"
+                        : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="sidebar-active-indicator"
+                        className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full"
+                        style={{ backgroundColor: "#008B00" }}
+                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      />
+                    )}
+                    <Icon className="w-[18px] h-[18px] flex-shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
 export function Sidebar({ activeView, onViewChange }: SidebarProps) {
+  const logoUrl = `${import.meta.env.BASE_URL}logo-tata.png`;
+
   return (
     <aside className="sidebar-nav fixed top-0 left-0 h-screen w-[220px] bg-sidebar border-r border-sidebar-border flex flex-col z-40 print:hidden">
       <div className="px-4 pt-5 pb-4 border-b border-sidebar-border">
         <img
-          src={logoSrc}
+          src={logoUrl}
           alt="Tata Motors Digital Ai Labs"
           className="w-[160px] h-auto"
         />

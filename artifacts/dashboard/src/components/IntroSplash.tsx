@@ -5,27 +5,32 @@ interface IntroSplashProps {
 }
 
 export function IntroSplash({ onComplete }: IntroSplashProps) {
-  const [opacity, setOpacity] = useState(1);
+  const [phase, setPhase] = useState<"playing" | "fading" | "done">("playing");
   const videoRef = useRef<HTMLVideoElement>(null);
-  const completedRef = useRef(false);
+  const dismissedRef = useRef(false);
 
   const dismiss = useCallback(() => {
-    if (completedRef.current) return;
-    completedRef.current = true;
-    setOpacity(0);
-    setTimeout(onComplete, 600);
-  }, [onComplete]);
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    setPhase("fading");
+  }, []);
+
+  useEffect(() => {
+    if (phase === "fading") {
+      const timer = setTimeout(() => {
+        setPhase("done");
+        onComplete();
+      }, 650);
+      return () => clearTimeout(timer);
+    }
+  }, [phase, onComplete]);
 
   useEffect(() => {
     const timeout = setTimeout(dismiss, 4000);
     return () => clearTimeout(timeout);
   }, [dismiss]);
 
-  const handleVideoEnd = () => {
-    dismiss();
-  };
-
-  if (opacity === 0 && completedRef.current) {
+  if (phase === "done") {
     return null;
   }
 
@@ -39,9 +44,9 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: "#ffffff",
-        opacity,
+        opacity: phase === "fading" ? 0 : 1,
         transition: "opacity 0.6s ease-in-out",
-        pointerEvents: opacity === 0 ? "none" : "auto",
+        pointerEvents: phase === "fading" ? "none" : "auto",
       }}
     >
       <video
@@ -50,7 +55,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         autoPlay
         muted
         playsInline
-        onEnded={handleVideoEnd}
+        onEnded={dismiss}
         style={{ maxWidth: "400px", width: "60vw" }}
       />
     </div>
