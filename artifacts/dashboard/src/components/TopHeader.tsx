@@ -86,7 +86,7 @@ export function TopHeader({
       <div className="flex items-center justify-between h-[60px] px-6">
         <div className="flex items-center gap-4">
           <div>
-            <h1 className="text-lg font-bold leading-tight">{title}</h1>
+            <h1 className="font-bold text-[22px]">{title}</h1>
             <p className="text-xs text-muted-foreground">{subtitle}</p>
           </div>
         </div>
