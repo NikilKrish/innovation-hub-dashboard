@@ -51,7 +51,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         <img
           src={`${import.meta.env.BASE_URL}innovation-hub-logo.png`}
           alt="Tata Motors Innovation Hub"
-          style={{ width: "180px", height: "auto" }}
+          style={{ width: "160px", height: "auto" }}
         />
         <video
           ref={videoRef}
