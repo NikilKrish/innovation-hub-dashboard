@@ -368,7 +368,7 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
                 <BarChart data={industryChartData} layout="vertical" margin={{ top: 10, right: 10, left: 60, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
                   <XAxis type="number" tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} />
-                  <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: tickColor }} stroke={tickColor} width={120} />
+                  <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: tickColor }} stroke={tickColor} width={120} interval={0} />
                   <Tooltip content={<CustomTooltip />} isAnimationActive={false} cursor={false} />
                   <Bar dataKey="value" name="Startups" fill={CHART_COLORS.teal} fillOpacity={0.85} activeBar={{ fillOpacity: 1 }} radius={[0, 4, 4, 0]} isAnimationActive={false} />
                 </BarChart>
