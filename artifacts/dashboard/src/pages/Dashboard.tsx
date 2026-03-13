@@ -64,13 +64,22 @@ export default function Dashboard() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.1 }}
+                    className="rounded-[10px] border border-border px-6 py-5 flex items-center gap-6"
+                    style={{ backgroundColor: isDark ? "rgba(255,255,255,0.04)" : "#f0faf0" }}
                   >
-                    <h2 className="text-xl font-bold mb-1">
-                      Welcome back
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      Here's an overview of your innovation portfolio.
-                    </p>
+                    <img
+                      src={`${import.meta.env.BASE_URL}innovation-hub-logo.png`}
+                      alt="Tata Motors Innovation Hub"
+                      className="w-[120px] h-auto flex-shrink-0"
+                    />
+                    <div>
+                      <h2 className="text-xl font-bold mb-1">
+                        Welcome back
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        Here's an overview of your innovation portfolio.
+                      </p>
+                    </div>
                   </motion.div>
                   <StartupsTab isDark={isDark} />
                 </div>

@@ -47,22 +47,29 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         cursor: "pointer",
       }}
     >
-      <video
-        ref={videoRef}
-        src={`${import.meta.env.BASE_URL}intro-video.mp4`}
-        autoPlay
-        muted
-        playsInline
-        onEnded={dismiss}
-        style={{
-          maxWidth: "640px",
-          maxHeight: "420px",
-          width: "80vw",
-          borderRadius: "16px",
-          boxShadow: "0 8px 40px rgba(0, 0, 0, 0.12), 0 2px 12px rgba(0, 0, 0, 0.06)",
-          objectFit: "contain",
-        }}
-      />
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "24px" }}>
+        <img
+          src={`${import.meta.env.BASE_URL}innovation-hub-logo.png`}
+          alt="Tata Motors Innovation Hub"
+          style={{ width: "180px", height: "auto" }}
+        />
+        <video
+          ref={videoRef}
+          src={`${import.meta.env.BASE_URL}intro-video.mp4`}
+          autoPlay
+          muted
+          playsInline
+          onEnded={dismiss}
+          style={{
+            maxWidth: "640px",
+            maxHeight: "420px",
+            width: "80vw",
+            borderRadius: "16px",
+            boxShadow: "0 8px 40px rgba(0, 0, 0, 0.12), 0 2px 12px rgba(0, 0, 0, 0.06)",
+            objectFit: "contain",
+          }}
+        />
+      </div>
     </div>
   );
 }
