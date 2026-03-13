@@ -40,10 +40,10 @@ export function DashboardControls({
   useEffect(() => {
     if (loading) {
       setIsSpinning(true);
-    } else {
-      const t = setTimeout(() => setIsSpinning(false), 600);
-      return () => clearTimeout(t);
+      return undefined;
     }
+    const t = setTimeout(() => setIsSpinning(false), 600);
+    return () => clearTimeout(t);
   }, [loading]);
 
   useEffect(() => {

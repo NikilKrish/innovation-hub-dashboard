@@ -23,6 +23,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
       }, 650);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [phase, onComplete]);
 
   useEffect(() => {
@@ -56,7 +57,11 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         muted
         playsInline
         onEnded={dismiss}
-        style={{ maxWidth: "400px", width: "60vw" }}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
       />
     </div>
   );

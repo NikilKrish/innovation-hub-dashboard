@@ -24,9 +24,6 @@ interface NavItem {
 
 const overviewItems: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-];
-
-const dataItems: NavItem[] = [
   { id: "startups", label: "Startups", icon: Rocket },
   { id: "use-cases", label: "Use Cases", icon: Briefcase },
 ];
@@ -123,12 +120,6 @@ export function Sidebar({ activeView, onViewChange }: SidebarProps) {
         <NavSection
           title="Overview"
           items={overviewItems}
-          activeView={activeView}
-          onViewChange={onViewChange}
-        />
-        <NavSection
-          title="Data"
-          items={dataItems}
           activeView={activeView}
           onViewChange={onViewChange}
         />
