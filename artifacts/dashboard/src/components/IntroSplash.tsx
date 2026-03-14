@@ -47,7 +47,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         cursor: "pointer",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "24px" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "24px", marginTop: "-6vh" }}>
         <img
           src={`${import.meta.env.BASE_URL}innovation-hub-logo.png`}
           alt="Tata Motors Innovation Hub"
