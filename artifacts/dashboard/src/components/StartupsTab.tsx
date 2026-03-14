@@ -195,8 +195,8 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4 bg-card p-4 rounded-xl border border-border">
-        <div className="w-52">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-end gap-4 bg-card p-4 rounded-xl border border-border">
+        <div className="w-full sm:w-auto lg:w-52">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Domain</label>
           <Select value={domainFilter} onValueChange={setDomainFilter}>
             <SelectTrigger>
@@ -210,7 +210,7 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-52">
+        <div className="w-full sm:w-auto lg:w-52">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Industry</label>
           <Select value={industryFilter} onValueChange={setIndustryFilter}>
             <SelectTrigger>
@@ -224,7 +224,7 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-52">
+        <div className="w-full sm:w-auto lg:w-52">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Eval. Stage</label>
           <Select value={stageFilter} onValueChange={setStageFilter}>
             <SelectTrigger>
@@ -238,7 +238,7 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-52">
+        <div className="w-full sm:w-auto lg:w-52">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Product/Service</label>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
             <SelectTrigger>
@@ -252,7 +252,7 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-52">
+        <div className="w-full sm:w-auto lg:w-52">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Search</label>
           <Input
             placeholder="Search startups..."

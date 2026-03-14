@@ -26,6 +26,7 @@ const VIEW_CONFIG: Record<View, { title: string; subtitle: string }> = {
 export default function Dashboard() {
   const [isDark, setIsDark] = useState(false);
   const [activeView, setActiveView] = useState<View>("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -38,18 +39,24 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Sidebar activeView={activeView} onViewChange={setActiveView} />
+      <Sidebar
+        activeView={activeView}
+        onViewChange={setActiveView}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
-      <div className="ml-[220px] flex flex-col min-h-screen">
+      <div className="md:ml-[220px] flex flex-col min-h-screen">
         <TopHeader
           isDark={isDark}
           setIsDark={setIsDark}
           loading={loading}
           title={config.title}
           subtitle={config.subtitle}
+          onMenuOpen={() => setSidebarOpen(true)}
         />
 
-        <main className="flex-1 px-6 py-6">
+        <main className="flex-1 px-3 py-4 md:px-6 md:py-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeView}
@@ -64,7 +71,7 @@ export default function Dashboard() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.1 }}
-                    className="rounded-[10px] border border-border px-8 py-6 flex items-center gap-8"
+                    className="rounded-[10px] border border-border px-5 py-4 sm:px-8 sm:py-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-8"
                     style={{ backgroundColor: isDark ? "rgba(255,255,255,0.04)" : "#DFEFDE" }}
                   >
                     <img
@@ -72,7 +79,7 @@ export default function Dashboard() {
                       alt="Tata Motors Innovation Hub"
                       className="w-[200px] h-auto flex-shrink-0"
                     />
-                    <div>
+                    <div className="text-center sm:text-left">
                       <h2 className="text-xl font-bold mb-1">
                         Welcome back
                       </h2>

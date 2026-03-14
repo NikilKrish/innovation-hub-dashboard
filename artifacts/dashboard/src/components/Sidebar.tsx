@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -7,6 +7,7 @@ import {
   ChevronDown,
   HelpCircle,
   Settings,
+  X,
 } from "lucide-react";
 
 type View = "dashboard" | "startups" | "use-cases";
@@ -14,6 +15,8 @@ type View = "dashboard" | "startups" | "use-cases";
 interface SidebarProps {
   activeView: View;
   onViewChange: (view: View) => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 interface NavItem {
@@ -33,12 +36,14 @@ function NavSection({
   items,
   activeView,
   onViewChange,
+  onClose,
   defaultOpen = true,
 }: {
   title: string;
   items: NavItem[];
   activeView: View;
   onViewChange: (view: View) => void;
+  onClose?: () => void;
   defaultOpen?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -75,7 +80,7 @@ function NavSection({
                 return (
                   <button
                     key={item.id}
-                    onClick={() => onViewChange(item.id)}
+                    onClick={() => { onViewChange(item.id); onClose?.(); }}
                     className={`relative w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-200 ${
                       isActive
                         ? "bg-accent text-foreground"
@@ -103,17 +108,33 @@ function NavSection({
   );
 }
 
-export function Sidebar({ activeView, onViewChange }: SidebarProps) {
+export function Sidebar({ activeView, onViewChange, isOpen = false, onClose }: SidebarProps) {
   const logoUrl = `${import.meta.env.BASE_URL}logo-tata.png`;
 
-  return (
-    <aside className="sidebar-nav fixed top-0 left-0 h-screen w-[220px] bg-sidebar border-r border-sidebar-border flex flex-col z-40 print:hidden">
-      <div className="px-4 pt-7 pb-4 border-b border-sidebar-border">
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [isOpen, onClose]);
+
+  const sidebarContent = (
+    <>
+      <div className="px-4 pt-7 pb-4 border-b border-sidebar-border flex items-center justify-between">
         <img
           src={logoUrl}
           alt="Tata Motors Digital Ai Labs"
           className="w-[160px] h-auto"
         />
+        <button
+          onClick={onClose}
+          className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors"
+          aria-label="Close sidebar"
+        >
+          <X className="w-5 h-5" />
+        </button>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-2 py-4 space-y-4">
@@ -122,6 +143,7 @@ export function Sidebar({ activeView, onViewChange }: SidebarProps) {
           items={overviewItems}
           activeView={activeView}
           onViewChange={onViewChange}
+          onClose={onClose}
         />
       </nav>
 
@@ -135,6 +157,38 @@ export function Sidebar({ activeView, onViewChange }: SidebarProps) {
           <span>Help & Support</span>
         </button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      <aside className="sidebar-nav hidden md:flex fixed top-0 left-0 h-screen w-[220px] bg-sidebar border-r border-sidebar-border flex-col z-40 print:hidden">
+        {sidebarContent}
+      </aside>
+
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden fixed inset-0 bg-black/50 z-40"
+              onClick={onClose}
+            />
+            <motion.aside
+              initial={{ x: -220 }}
+              animate={{ x: 0 }}
+              exit={{ x: -220 }}
+              transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="md:hidden fixed top-0 left-0 h-screen w-[220px] bg-sidebar border-r border-sidebar-border flex flex-col z-50 print:hidden"
+            >
+              {sidebarContent}
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

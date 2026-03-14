@@ -9,6 +9,7 @@ import {
   Printer,
   Search,
   Bell,
+  Menu,
 } from "lucide-react";
 
 const INTERVAL_OPTIONS = [
@@ -25,12 +26,14 @@ export function TopHeader({
   loading,
   title,
   subtitle,
+  onMenuOpen,
 }: {
   isDark: boolean;
   setIsDark: React.Dispatch<React.SetStateAction<boolean>>;
   loading: boolean;
   title: string;
   subtitle: string;
+  onMenuOpen?: () => void;
 }) {
   const queryClient = useQueryClient();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -83,10 +86,23 @@ export function TopHeader({
 
   return (
     <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b border-border print:hidden">
-      <div className="flex items-center justify-between h-[60px] px-6">
-        <div className="flex items-center gap-4">
+      <div className="flex items-center justify-between h-[60px] px-3 md:px-6">
+        <div className="flex items-center gap-3 md:gap-4">
+          {onMenuOpen && (
+            <button
+              onClick={onMenuOpen}
+              className="md:hidden flex items-center justify-center w-9 h-9 rounded-[10px] transition-all duration-200 hover:scale-105"
+              style={{
+                backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "#f0f2f0",
+                color: isDark ? "#c8c9cc" : "#4b5563",
+              }}
+              aria-label="Open menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          )}
           <div>
-            <h1 className="font-bold text-[22px]">{title}</h1>
+            <h1 className="font-bold text-lg md:text-[22px]">{title}</h1>
             <p className="text-xs text-muted-foreground">{subtitle}</p>
           </div>
         </div>

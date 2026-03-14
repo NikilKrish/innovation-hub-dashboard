@@ -141,8 +141,8 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4 bg-card p-4 rounded-xl border border-border">
-        <div className="w-56">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-end gap-4 bg-card p-4 rounded-xl border border-border">
+        <div className="w-full sm:w-auto lg:w-56">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Domain</label>
           <Select value={domainFilter} onValueChange={setDomainFilter}>
             <SelectTrigger>
@@ -156,7 +156,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-56">
+        <div className="w-full sm:w-auto lg:w-56">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Status</label>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger>
@@ -170,7 +170,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-56">
+        <div className="w-full sm:w-auto lg:w-56">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Business Unit</label>
           <Select value={buFilter} onValueChange={setBuFilter}>
             <SelectTrigger>
@@ -184,7 +184,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-56">
+        <div className="w-full sm:w-auto lg:w-56">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Category</label>
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
             <SelectTrigger>
@@ -198,7 +198,7 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <div className="w-56">
+        <div className="w-full sm:w-auto lg:w-56">
           <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Search</label>
           <Input 
             placeholder="Search use cases..." 
