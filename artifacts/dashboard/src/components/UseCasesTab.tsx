@@ -121,10 +121,19 @@ export function UseCasesTab({ isDark }: { isDark: boolean }) {
     },
     { accessorKey: "businessUnit", header: "Business Unit", cell: ({ row }) => row.original.businessUnit || "-" },
     { accessorKey: "projectCategory", header: "Category", cell: ({ row }) => row.original.projectCategory || "-" },
+    { accessorKey: "projectRunBy", header: "Run By", cell: ({ row }) => (row.original as Record<string, unknown>).projectRunBy as string || "-" },
     { accessorKey: "pocStatus", header: "Status", cell: ({ row }) => row.original.pocStatus || "-" },
     { accessorKey: "owner", header: "Owner", cell: ({ row }) => row.original.owner || "-" },
+    { accessorKey: "revenueImpact", header: "Revenue Impact", cell: ({ row }) => (row.original as Record<string, unknown>).revenueImpact as string || "-" },
+    { accessorKey: "costSavings", header: "Cost Savings", cell: ({ row }) => (row.original as Record<string, unknown>).costSavings as string || "-" },
+    { accessorKey: "experienceImpact", header: "Experience Impact", cell: ({ row }) => (row.original as Record<string, unknown>).experienceImpact as string || "-" },
     { accessorKey: "overallImpact", header: "Overall Impact", cell: ({ row }) => row.original.overallImpact || "-" },
+    { accessorKey: "remark", header: "Remark", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).remark as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
     { accessorKey: "vendorPartner", header: "Vendor/Partner", cell: ({ row }) => row.original.vendorPartner || "-" },
+    { accessorKey: "demoShown", header: "Demo Shown", cell: ({ row }) => (row.original as Record<string, unknown>).demoShown as string || "-" },
   ];
 
   const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#e8ece8";

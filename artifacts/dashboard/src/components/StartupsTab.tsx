@@ -140,6 +140,24 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
       const text = ind.join(", ");
       return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
     }},
+    { accessorKey: "tmlPoc", header: "TML PoC", cell: ({ row }) => (row.original as Record<string, unknown>).tmlPoc as string || "-" },
+    { accessorKey: "vendorSpoc", header: "Vendor SPOC", cell: ({ row }) => (row.original as Record<string, unknown>).vendorSpoc as string || "-" },
+    { accessorKey: "remarks", header: "Remarks", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).remarks as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
+    { accessorKey: "lastContactDate", header: "Last Contact", cell: ({ row }) => (row.original as Record<string, unknown>).lastContactDate as string || "-" },
+    { accessorKey: "preEvaluationForm", header: "Pre-Eval Form", cell: ({ row }) => (row.original as Record<string, unknown>).preEvaluationForm as string || "-" },
+    { accessorKey: "tataChecklist", header: "Tata Checklist", cell: ({ row }) => (row.original as Record<string, unknown>).tataChecklist as string || "-" },
+    { accessorKey: "deckReceived", header: "Deck Received", cell: ({ row }) => (row.original as Record<string, unknown>).deckReceived as string || "-" },
+    { accessorKey: "useCasesShared", header: "Use Cases Shared", cell: ({ row }) => (row.original as Record<string, unknown>).useCasesShared as string || "-" },
+    { accessorKey: "demoDate", header: "Demo Date", cell: ({ row }) => (row.original as Record<string, unknown>).demoDate as string || "-" },
+    { accessorKey: "evaluationScore", header: "Eval Score", cell: ({ row }) => (row.original as Record<string, unknown>).evaluationScore as string || "-" },
+    { accessorKey: "pilotDate", header: "Pilot Date", cell: ({ row }) => (row.original as Record<string, unknown>).pilotDate as string || "-" },
+    { accessorKey: "overview", header: "Overview", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).overview as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
     { accessorKey: "automotiveExperience", header: "Auto Exp", cell: ({ row }) => row.original.automotiveExperience || "-" },
     {
       accessorKey: "capabilities",
@@ -149,7 +167,26 @@ export function StartupsTab({ isDark }: { isDark: boolean }) {
         return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
       }
     },
+    { accessorKey: "liveImplementation", header: "Live Implementation", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).liveImplementation as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
+    { accessorKey: "scalability", header: "Scalability", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).scalability as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
+    { accessorKey: "certifications", header: "Certifications", cell: ({ row }) => (row.original as Record<string, unknown>).certifications as string || "-" },
+    { accessorKey: "pocOffered", header: "PoC Offered", cell: ({ row }) => (row.original as Record<string, unknown>).pocOffered as string || "-" },
+    { accessorKey: "competitiveAdvantage", header: "Competitive Advantage", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).competitiveAdvantage as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
+    { accessorKey: "automotivePartnerships", header: "Auto Partnerships", cell: ({ row }) => {
+      const text = (row.original as Record<string, unknown>).automotivePartnerships as string || "-";
+      return <div className="max-w-[200px] truncate" title={text}>{text}</div>;
+    }},
     { accessorKey: "contactName", header: "Contact", cell: ({ row }) => row.original.contactName || "-" },
+    { accessorKey: "contactMobile", header: "Mobile", cell: ({ row }) => (row.original as Record<string, unknown>).contactMobile as string || "-" },
     { accessorKey: "contactEmail", header: "Email", cell: ({ row }) => row.original.contactEmail || "-" },
   ];
 
