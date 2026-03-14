@@ -108,7 +108,7 @@ export function Sidebar({ activeView, onViewChange }: SidebarProps) {
 
   return (
     <aside className="sidebar-nav fixed top-0 left-0 h-screen w-[220px] bg-sidebar border-r border-sidebar-border flex flex-col z-40 print:hidden">
-      <div className="px-4 pt-5 pb-4 border-b border-sidebar-border">
+      <div className="px-4 pt-7 pb-4 border-b border-sidebar-border">
         <img
           src={logoUrl}
           alt="Tata Motors Digital Ai Labs"
