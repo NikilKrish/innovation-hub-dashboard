@@ -73,7 +73,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = "Search all co
 
   const handlePageSizeChange = (value: string) => {
     if (value === "all") {
-      setPageSizeState(99999);
+      setPageSizeState(data.length || 1);
     } else {
       setPageSizeState(Number(value));
     }
@@ -102,7 +102,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = "Search all co
           <div className="flex items-center gap-2 text-sm whitespace-nowrap">
             <span className="text-muted-foreground">Rows per page</span>
             <select
-              value={pageSize >= 99999 ? "all" : String(pageSize)}
+              value={!PAGE_SIZE_OPTIONS.includes(pageSize as typeof PAGE_SIZE_OPTIONS[number]) ? "all" : String(pageSize)}
               onChange={(e) => handlePageSizeChange(e.target.value)}
               className="h-8 rounded-md border border-input bg-background px-2 py-1 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
             >
